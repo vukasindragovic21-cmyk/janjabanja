@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS | Beyond Reality</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@400;500;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #070711;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, #5421a522, transparent 35%),
+    radial-gradient(circle at 80% 70%, #007bff22, transparent 35%);
+  z-index: -2;
+}
+
+.grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(#ffffff09 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 9%;
+  border-bottom: 1px solid #ffffff15;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-family: Orbitron;
+  font-size: 25px;
+  font-weight: 800;
+  color: #a77bff;
+  letter-spacing: 4px;
+}
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  margin-left: 30px;
+  transition: .3s;
+}
+
+nav a:hover { color: #a77bff; }
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.tag {
+  border: 1px solid #9b66ff77;
+  color: #c6a7ff;
+  background: #9b66ff12;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-family: Orbitron;
+  font-size: clamp(42px, 8vw, 95px);
+  line-height: 1.15;
+  letter-spacing: -4px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, #a56cff, #40c9ff, #a56cff);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200%; }
+}
+
+.hero p {
+  color: #999;
+  max-width: 600px;
+  line-height: 1.8;
+  margin: 25px 0 35px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 16px 30px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.primary {
+  background: linear-gradient(100deg, #8c52ff, #397dff);
+  color: white;
+  box-shadow: 0 0 30px #7448ff55;
+}
+
+.primary:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 45px #7448ffaa;
+}
+
+.secondary {
+  background: #ffffff0b;
+  border: 1px solid #ffffff30;
+  color: white;
+}
+
+.secondary:hover {
+  background: #ffffff20;
+}
+
+.orb {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin: 65px auto 0;
+  background: radial-gradient(circle at 30% 25%, #d7c0ff, #8250ff 30%, #16134c 70%);
+  box-shadow: 0 0 60px #804bff88, 0 0 130px #3d7bff33;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-20px) rotate(15deg); }
+}
+
+section {
+  padding: 100px 9%;
+}
+
+.section-title {
+  text-align: center;
+  font-family: Orbitron;
+  font-size: clamp(28px, 5vw, 42px);
+  margin-bottom: 55px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  padding: 35px;
+  background: linear-gradient(145deg, #ffffff0c, #ffffff03);
+  border: 1px solid #ffffff18;
+  border-radius: 18px;
+  transition: .35s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: #9766ff;
+  box-shadow: 0 15px 50px #7448ff22;
+}
+
+.card .icon {
+  font-size: 35px;
+  margin-bottom: 25px;
+}
+
+.card h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.card p {
+  color: #999;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.stat h2 {
+  font-family: Orbitron;
+  font-size: 40px;
+  color: #a77bff;
+}
+
+.stat p {
+  color: #888;
+  margin-top: 10px;
+}
+
+.cta {
+  text-align: center;
+  border: 1px solid #8855ff55;
+  border-radius: 25px;
+  padding: 70px 20px;
+  background: radial-gradient(circle at center, #7540ff22, transparent 70%);
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #666;
+  border-top: 1px solid #ffffff15;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  nav { padding: 20px 5%; }
+  nav a { margin-left: 10px; font-size: 12px; }
+  .logo { font-size: 18px; }
+  section { padding: 70px 6%; }
+  .stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+
+<nav>
+  <div class="logo">NEXUS.</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="tag">✦ THE FUTURE STARTS HERE ✦</div>
+
+  <h1>
+    BEYOND<br>
+    <span class="gradient">REALITY.</span>
+  </h1>
+
+  <p>
+    Enter a new dimension of creativity.
+    Experience technology, design and innovation
+    like never before.
+  </p>
+
+  <div class="buttons">
+    <button class="primary" onclick="explore()">
+      EXPLORE NOW ↗
+    </button>
+    <button class="secondary" onclick="showMessage()">
+      DISCOVER MORE
+    </button>
+  </div>
+
+  <div class="orb"></div>
+</header>
+
+<section id="features">
+  <h2 class="section-title">
+    NEXT LEVEL <span class="gradient">FEATURES</span>
+  </h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Lightning Fast</h3>
+      <p>Experience incredible speed and smooth interactions.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌌</div>
+      <h3>Futuristic Design</h3>
+      <p>A beautiful digital experience built for tomorrow.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Smart Technology</h3>
+      <p>Discover new possibilities with intelligent ideas.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">THE NUMBERS</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <h2>99%</h2>
+      <p>AWESOME DESIGN</p>
+    </div>
+    <div class="stat">
+      <h2>24/7</h2>
+      <p>FUTURE MODE</p>
+    </div>
+    <div class="stat">
+      <h2>∞</h2>
+      <p>POSSIBILITIES</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta">
+    <h2 class="section-title">
+      READY TO <span class="gradient">ASCEND?</span>
+    </h2>
+    <p style="color:#999;margin-bottom:30px">
+      Your next adventure begins right now.
+    </p>
+    <button class="primary" onclick="explore()">
+      LET'S GO 🚀
+    </button>
+  </div>
+</section>
+
+<footer>
+  © 2026 NEXUS. BUILT FOR THE FUTURE.
+</footer>
+
+<script>
+function explore() {
+  document.getElementById("features").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function showMessage() {
+  alert("WELCOME TO THE FUTURE. 🚀");
+}
+
+// Interactive mouse glow
+document.addEventListener("mousemove", (e) => {
+  document.body.style.background =
+    `radial-gradient(circle at ${e.clientX}px ${e.clientY}px,
+    #17112b 0%, #070711 45%)`;
+});
+</script>
+
+</body>
+</html>
